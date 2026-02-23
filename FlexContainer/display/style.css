@@ -1,0 +1,77 @@
+@charset "UTF-8";
+
+/* Flex: transforma um elemento em um container flexível, 
+         permitindo organizar seus elementos filhos em linha 
+         ou em coluna, com controle fácil de:
+            -> alinhamento
+            -> espaçamento
+            -> distribuição
+            -> ordem
+ */
+
+.flex {
+  display: flex; /* Organize automaticamente os filhos 
+                      deste elemento em um eixo (horizontal por padrão), 
+                      distribuindo o espaço entre eles. */
+}
+
+.flex-wrap {
+  /* 
+       flex-wrap: define se os itens dentro de um container 
+                  display: flex podem “quebrar” para a próxima 
+                  linha quando não cabem no espaço.
+  */
+
+  /* 
+       flex-wrap: nowrap; -> (padrão): não quebra — 
+                  tenta manter tudo em uma linha. 
+  */
+  flex-wrap: wrap; /* quebra —> o que não couber 
+                      vai para a linha de baixo. */
+  /* 
+       flex-wrap: wrap-reverse; -> quebra, mas 
+       empilha as linhas no sentido inverso.
+   */
+}
+
+.flex-item-1 {
+  /* 
+  flex-grow: Controla quanto o item cresce 
+  quando sobra espaço no container.
+    
+  flex: 0; ou flex-grow: 0 -----> não cresce, fica no tamanho base. */
+
+  flex: 1; /* ou flex-grow: 1 --> cresce e divide o espaço sobrando com 
+                                  os outros itens que também tenham grow. 
+  */
+}
+
+/* Flex Item */
+.item {
+  margin: 5px;
+  background: tomato;
+  text-align: center;
+  font-size: 1.5em; /* 24 px */
+}
+
+.container { /* por padrão, uma div é display: block, ou seja ocupa toda a largura do container */   
+  max-width: 400px; /* conforme eu vou diminuindo a tela, 
+                       a largura do container vai reduzindo 
+                       e se adaptando, mas caso eu aumente a tela, 
+                       a largura so aumenta até 400px
+                    */
+  margin: 0 auto;
+  border: 1px solid #ccc;
+}
+
+h1 {
+  text-align: center;
+  margin: 20px 0 0 0; /* top | right | bottom | left */
+  font-size: 1.25em; /* 20px */
+  font-weight: normal;
+}
+
+body {
+  font-family: monospace;
+  color: #333;
+}

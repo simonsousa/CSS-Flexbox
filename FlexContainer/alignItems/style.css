@@ -1,0 +1,92 @@
+/*
+    • align-items: O align-items alinha os flex itens de acordo com o eixo do container. 
+    O alinhamento é diferente para quando os itens estão em colunas ou linhas.
+
+    Essa propriedade permite o tão sonhado alinhamento central no 
+    eixo vertical, algo que antes só era possível com diferentes hacks.
+
+        align-items: stretch; -> Valor padrão, ele que 
+        faz com que os flex itens cresçam igualmente.
+
+        align-items: flex-start; -> Alinha os itens ao início.
+
+        align-items: flex-end; -> Alinha os itens ao final.
+
+        align-items: center; -> Alinha os itens ao centro.
+
+        align-items: baseline; -> Alinha os itens 
+        de acordo com a linha base da tipografia.
+*/
+
+.stretch {
+    align-items: stretch; /* Valor padrão, ele que faz com que os 
+                             flex itens cresçam igualmente(valores esticam). 
+                          */
+}
+
+.flex-start {
+    align-items: flex-start; /* Alinha os itens ao início. */
+}
+
+.flex-end {
+    align-items: flex-end; /* Alinha os itens ao final. */
+}
+
+.center {
+    align-items: center; /* Alinha os itens ao centro. */
+}
+
+.baseline {
+    align-items: baseline; /* Alinha os itens de acordo com a 
+                 linha base da tipografia(linha de base).
+                    */
+}
+
+/* Flex Container */
+.container {
+    max-width: 420px;
+    margin: 0 auto;
+    display: flex;
+    border: 1px solid #ccc;
+}
+
+.column {
+    flex-direction: column;
+}
+
+/* Flex Item */
+.item {
+    flex: 1;
+    margin: 5px;
+    padding: 0 10px;
+    background: tomato;
+    text-align: center;
+    font-size: 1.5em;
+}
+
+.item:first-child { /* pseudoclasse: primeiro filho(primeira div) */
+    padding-top: 20px;
+}
+
+.alinhamento-central {
+    height: 400px;
+    justify-content: center; /* alinha no eixo horizontal <--->  */
+    align-items: center; /* alinha no eixo vertical ´|`  */
+}
+
+.alinhamento-central .item {
+    flex-grow: 0; /* flex-item não pode crescer */
+    padding: 10px; 
+}
+
+h1 {
+	text-align: center;
+	margin: 20px 0 0 0;
+	font-size: 1.25em;
+	font-weight: normal;
+}
+
+body {
+	font-family: monospace;
+	color: #333;
+}
