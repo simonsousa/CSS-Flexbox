@@ -1,0 +1,131 @@
+/*
+    • flex: Atalho para as propriedades flex-grow, flex-shrink e flex-basis. 
+    Geralmente você verá a propriedade flex nos flex itens ao invés de 
+    cada um dos valores separados.
+
+    Para melhor consistência entre os browsers, é recomendado utilizar 
+    a propriedade flex ao invés de cada propriedade separada.
+
+    No exemplo é possível ver as mesmas configurações do exemplo do flex-basis 
+    porém agora utilizando apenas a propriedade flex.
+
+    flex: 1;
+    /-> Define flex-grow: 1; flex-shrink: 1; e flex-basis: 0; 
+    (em alguns browsers define como 0%, pois estes ignoram valores sem unidades, porém a função de 0 e 0% é a mesma.)
+
+    flex: 0 1 auto;
+    /-> Esse é o padrão, se você não definir nenhum valor de flex ou para as outras propriedades separadas,
+     o normal será flex-grow: 0, flex-shrink: 1 e flex-basis: auto.
+
+    flex: 2;
+    /-> Define exatamente da mesma forma que o flex: 1; porém neste caso o 
+    flex-grow será de 2, o flex-shrink continuará 1 e o flex-basis 0.
+
+    flex: 3 2 300px;
+    /-> flex-grow: 3, flex-shrink: 2 e flex-basis: 300px;
+
+*/
+
+/* FLEX BASIS AUTO */
+
+.basis-auto {
+    flex: 1 1 auto;
+}
+
+.basis-auto-grow-2 {
+    flex: 2 1 auto; /* flex-item pode crescer duas vezes mais, encolher proporcionalmente ao tamanho da sua base */
+}
+
+.basis-auto-width {
+    flex: 1 1 auto;
+    width: 60px;
+}
+
+.basis-auto-grow-0 {
+    flex: 0 1 auto;
+}
+
+/* FLEX BASIS AUTO FIM */
+
+/* FLEX BASIS 0 */
+
+.basis-0 {
+    flex: 1; /* flex-grow: 1; flex-shrink: 1; e flex-basis: 0; */
+}
+
+/* O tamanho total é de duas vezes dos itens com flex: 1; */
+.basis-0-grow-2 {
+    flex: 2; /* flex-grow: 2; flex-shrink: 1; flex-basis: 0 */
+}
+
+.basis-0-width {
+    flex: 1;
+    width: 120px; /* ignora o width, quando tenho flex-basis: 0 */
+    min-width: 80px;/* mas não ignora o min-width */
+}
+
+.basis-0-grow-0 {
+    flex: 0 1 0; /*ou flex: 0*/
+}
+
+/* FLEX BASIS 0 FIM */
+.basis-numero-container {
+	flex-wrap: wrap;
+}
+
+.basis-110 {
+	flex: 0 1 110px;
+}
+
+.basis-300 {
+	flex: 0 1 300px;
+}
+
+.basis-110-porcento {
+	flex: 0 1 calc(25% - 10px);
+}
+
+.basis-110-grow-1 {
+	flex: 1 1 110px;
+}
+
+.basis-600-grow-1 {
+	flex: 1 1 600px; /*600px é ignorado no flex-basis porque estoura o container*/
+}
+
+/* ESTILOS GERAIS */
+
+.item {
+    margin: 5px;
+    background: tomato;
+    text-align: center;
+    font-size: 1.5em;
+    position: relative;
+}
+
+/* Flex Item */
+.container {
+    max-width: 400px;
+    margin: 0 auto;
+    display: flex;
+    border: 1px solid #ccc;
+}
+
+/* Flex Item */
+img {
+    display: block;
+    max-width: 100%;
+    margin: 10px auto;
+}
+
+h1 {
+	text-align: center;
+	margin: 20px 0 0 0;
+	font-size: 1.25em;
+	font-weight: normal;
+}
+
+body {
+	font-family: monospace;
+	color: #333;
+}
